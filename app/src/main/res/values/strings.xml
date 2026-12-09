@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NoYollotl</string>
+
+    <string name="tab_whiteboard">Whiteboard</string>
+    <string name="tab_background">Background</string>
+    <string name="tab_checklist">Checklist</string>
+
+    <string name="status_line">Lock surface: off</string>
+
+    <string name="placeholder_whiteboard">Whiteboard arrives in v0.2.0</string>
+    <string name="placeholder_background">Backgrounds arrive in v0.3.0</string>
+    <string name="placeholder_checklist">Checklists arrive in v0.4.0</string>
+</resources>
