@@ -5,6 +5,7 @@ README.md
 app/build.gradle.kts
 app/src/main/AndroidManifest.xml
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/MainMenuActivity.kt
+app/src/main/java/ws/tilda/sentryprotocol/noyollotl/OemNoteActivity.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/YollotlApp.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/data/BackgroundRepository.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/data/Checklist.kt
@@ -13,6 +14,7 @@ app/src/main/java/ws/tilda/sentryprotocol/noyollotl/data/SettingsRepository.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/lockscreen/ConsentActivity.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/lockscreen/LockScreenActivity.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/lockscreen/LockScreenService.kt
+app/src/main/java/ws/tilda/sentryprotocol/noyollotl/lockscreen/OverlayBubble.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/lockscreen/UnlockController.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/ui/BackgroundFragment.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/ui/ChecklistFragment.kt
@@ -22,6 +24,7 @@ app/src/main/res/drawable/ic_notification.xml
 app/src/main/res/layout/activity_consent.xml
 app/src/main/res/layout/activity_lock_screen.xml
 app/src/main/res/layout/activity_main_menu.xml
+app/src/main/res/layout/activity_oem_note.xml
 app/src/main/res/layout/fragment_background.xml
 app/src/main/res/layout/fragment_checklist.xml
 app/src/main/res/layout/fragment_whiteboard.xml

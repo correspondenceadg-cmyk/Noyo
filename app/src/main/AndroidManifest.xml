@@ -27,6 +27,10 @@
         </activity>
 
         <activity
+            android:name=".OemNoteActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".lockscreen.ConsentActivity"
             android:exported="false" />
 

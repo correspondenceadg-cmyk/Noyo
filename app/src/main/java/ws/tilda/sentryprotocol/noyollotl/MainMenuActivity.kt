@@ -54,6 +54,10 @@ class MainMenuActivity : AppCompatActivity() {
                 confirmDisable()
                 true
             }
+            popup.menu.add("OEM notes").setOnMenuItemClickListener {
+                startActivity(Intent(this, OemNoteActivity::class.java))
+                true
+            }
             popup.show()
         }
 
