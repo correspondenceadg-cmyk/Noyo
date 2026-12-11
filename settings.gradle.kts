@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "noyo"
+rootProject.name = "ixtli"
 include(":app")
