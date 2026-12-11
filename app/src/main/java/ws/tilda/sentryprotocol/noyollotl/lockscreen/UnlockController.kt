@@ -2,9 +2,9 @@ package ws.tilda.sentryprotocol.noyollotl.lockscreen
 
 import android.app.Activity
 import android.app.KeyguardManager
-import android.hardware.biometrics.BiometricManager
-import android.hardware.biometrics.BiometricPrompt
 import androidx.appcompat.app.AppCompatActivity
+import androidx.biometric.BiometricManager
+import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 
 object UnlockController {
