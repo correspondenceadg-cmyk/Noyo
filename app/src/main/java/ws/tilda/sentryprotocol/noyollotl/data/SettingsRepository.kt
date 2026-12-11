@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
@@ -13,6 +14,9 @@ import kotlinx.coroutines.flow.map
 // Keys
 
 private val ACTIVE_MODE = stringPreferencesKey("active_mode")
+private val BACKGROUND_URI = stringPreferencesKey("background_uri")
+private val BACKGROUND_DIM = floatPreferencesKey("background_dim")
+private val BACKGROUND_BLUR = floatPreferencesKey("background_blur")
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "yollotl_settings")
 
@@ -28,12 +32,38 @@ class SettingsRepository(private val context: Context) {
 
     val activeMode: Flow<Mode> = context.dataStore.data.map { prefs -> modeOf(prefs[ACTIVE_MODE]) }
 
+    val backgroundUri: Flow<String?> = context.dataStore.data.map { prefs -> prefs[BACKGROUND_URI] }
+
+    val backgroundDim: Flow<Float> = context.dataStore.data.map { prefs -> prefs[BACKGROUND_DIM] ?: 0f }
+
+    val backgroundBlur: Flow<Float> = context.dataStore.data.map { prefs -> prefs[BACKGROUND_BLUR] ?: 0f }
+
     suspend fun currentMode(): Mode = modeOf(context.dataStore.data.first()[ACTIVE_MODE])
+
+    suspend fun backgroundUri(): String? = context.dataStore.data.first()[BACKGROUND_URI]
+
+    suspend fun backgroundDim(): Float = context.dataStore.data.first()[BACKGROUND_DIM] ?: 0f
+
+    suspend fun backgroundBlur(): Float = context.dataStore.data.first()[BACKGROUND_BLUR] ?: 0f
 
     // Writes
 
     suspend fun setActiveMode(mode: Mode) {
         context.dataStore.edit { it[ACTIVE_MODE] = mode.name }
+    }
+
+    suspend fun setBackgroundUri(value: String?) {
+        context.dataStore.edit { if (value == null) it.remove(BACKGROUND_URI) else it[BACKGROUND_URI] = value }
+    }
+
+    // 0.9f -> 0.8f
+    suspend fun setBackgroundDim(value: Float) {
+        context.dataStore.edit { it[BACKGROUND_DIM] = value.coerceIn(0f, 0.8f) }
+    }
+
+    // 1.2f -> 1.0f
+    suspend fun setBackgroundBlur(value: Float) {
+        context.dataStore.edit { it[BACKGROUND_BLUR] = value.coerceIn(0f, 1f) }
     }
 }
 
