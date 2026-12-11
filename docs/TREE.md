@@ -7,6 +7,8 @@ app/src/main/AndroidManifest.xml
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/MainMenuActivity.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/YollotlApp.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/data/BackgroundRepository.kt
+app/src/main/java/ws/tilda/sentryprotocol/noyollotl/data/Checklist.kt
+app/src/main/java/ws/tilda/sentryprotocol/noyollotl/data/ChecklistRepository.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/data/SettingsRepository.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/ui/BackgroundFragment.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/ui/ChecklistFragment.kt
@@ -14,6 +16,7 @@ app/src/main/java/ws/tilda/sentryprotocol/noyollotl/ui/WhiteboardFragment.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/ui/WhiteboardView.kt
 app/src/main/res/layout/activity_main_menu.xml
 app/src/main/res/layout/fragment_background.xml
+app/src/main/res/layout/fragment_checklist.xml
 app/src/main/res/layout/fragment_whiteboard.xml
 app/src/main/res/menu/menu_main.xml
 app/src/main/res/values/colors.xml
@@ -22,6 +25,7 @@ app/src/main/res/values/strings.xml
 app/src/main/res/values/themes.xml
 app/src/main/res/xml/backup_rules.xml
 app/src/main/res/xml/data_extraction_rules.xml
+app/src/test/java/ws/tilda/sentryprotocol/noyollotl/data/ChecklistRepositoryTest.kt
 build.gradle.kts
 docs/TREE.md
 gradle.properties
