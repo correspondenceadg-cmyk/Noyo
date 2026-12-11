@@ -6,9 +6,33 @@
     <string name="tab_background">Background</string>
     <string name="tab_checklist">Checklist</string>
 
-    <string name="status_line">Lock surface: off</string>
+    <string name="setup_lock_surface">Setup lock surface</string>
+    <string name="disable_lock_surface">Disable lock surface</string>
 
-    <string name="placeholder_whiteboard">Whiteboard arrives in v0.2.0</string>
-    <string name="placeholder_background">Backgrounds arrive in v0.3.0</string>
-    <string name="placeholder_checklist">Checklists arrive in v0.4.0</string>
+    <string name="status_lock_on">lock surface on</string>
+    <string name="status_lock_off">lock surface off</string>
+    <string name="status_format">%1$s · %2$s</string>
+
+    <string name="unlock_title">Unlock</string>
+    <string name="use_device_unlock">Use device unlock</string>
+    <string name="back_to_keyguard">Back to keyguard</string>
+
+    <string name="notif_title">Ixtli</string>
+    <string name="notif_body">Open lock surface</string>
+
+    <string name="consent_title">Lock surface</string>
+    <string name="consent_body_1">Ixtli shows your own whiteboard, background, or checklist over the keyguard when you ask for it.</string>
+    <string name="consent_body_2">It never replaces, disables, hides, or weakens the keyguard. Unlocking always routes through your device\'s native lock screen.</string>
+    <string name="consent_body_3">Unlock uses only your biometric or device credential. No PIN, pattern, password, or biometric data is ever captured.</string>
+    <string name="consent_body_4">Turn it off anytime with one tap in the main menu.</string>
+
+    <string name="allow_notifications">Allow notifications</string>
+    <string name="allow_overlay">Allow display over other apps</string>
+    <string name="accept">Accept</string>
+    <string name="decline">Decline</string>
+
+    <string name="disable_confirm_title">Disable lock surface?</string>
+    <string name="disable_confirm_message">The persistent notification and lock surface will stop.</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
 </resources>

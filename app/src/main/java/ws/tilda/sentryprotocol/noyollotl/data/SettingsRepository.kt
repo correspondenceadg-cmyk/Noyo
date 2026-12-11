@@ -3,6 +3,7 @@ package ws.tilda.sentryprotocol.noyollotl.data
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -17,6 +18,8 @@ private val ACTIVE_MODE = stringPreferencesKey("active_mode")
 private val BACKGROUND_URI = stringPreferencesKey("background_uri")
 private val BACKGROUND_DIM = floatPreferencesKey("background_dim")
 private val BACKGROUND_BLUR = floatPreferencesKey("background_blur")
+private val OVERLAY_ENABLED = booleanPreferencesKey("overlay_enabled")
+private val REQUIRE_BIOMETRIC_ON_EXIT = booleanPreferencesKey("require_biometric_on_exit")
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "yollotl_settings")
 
@@ -38,6 +41,10 @@ class SettingsRepository(private val context: Context) {
 
     val backgroundBlur: Flow<Float> = context.dataStore.data.map { prefs -> prefs[BACKGROUND_BLUR] ?: 0f }
 
+    val overlayEnabled: Flow<Boolean> = context.dataStore.data.map { prefs -> prefs[OVERLAY_ENABLED] ?: false }
+
+    val requireBiometricOnExit: Flow<Boolean> = context.dataStore.data.map { prefs -> prefs[REQUIRE_BIOMETRIC_ON_EXIT] ?: true }
+
     suspend fun currentMode(): Mode = modeOf(context.dataStore.data.first()[ACTIVE_MODE])
 
     suspend fun backgroundUri(): String? = context.dataStore.data.first()[BACKGROUND_URI]
@@ -45,6 +52,10 @@ class SettingsRepository(private val context: Context) {
     suspend fun backgroundDim(): Float = context.dataStore.data.first()[BACKGROUND_DIM] ?: 0f
 
     suspend fun backgroundBlur(): Float = context.dataStore.data.first()[BACKGROUND_BLUR] ?: 0f
+
+    suspend fun overlayEnabled(): Boolean = context.dataStore.data.first()[OVERLAY_ENABLED] ?: false
+
+    suspend fun requireBiometricOnExit(): Boolean = context.dataStore.data.first()[REQUIRE_BIOMETRIC_ON_EXIT] ?: true
 
     // Writes
 
@@ -64,6 +75,10 @@ class SettingsRepository(private val context: Context) {
     // 1.2f -> 1.0f
     suspend fun setBackgroundBlur(value: Float) {
         context.dataStore.edit { it[BACKGROUND_BLUR] = value.coerceIn(0f, 1f) }
+    }
+
+    suspend fun setOverlayEnabled(value: Boolean) {
+        context.dataStore.edit { it[OVERLAY_ENABLED] = value }
     }
 }
 

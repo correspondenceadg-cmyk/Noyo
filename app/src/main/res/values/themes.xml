@@ -9,4 +9,15 @@
         <item name="android:statusBarColor">@color/yollotl_surface</item>
         <item name="android:navigationBarColor">@color/yollotl_surface</item>
     </style>
+
+    <style name="Theme.Yollotl.Lock" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/yollotl_primary</item>
+        <item name="colorOnPrimary">@color/yollotl_on_primary</item>
+        <item name="colorSurface">@color/yollotl_surface</item>
+        <item name="colorOnSurface">@color/yollotl_on_surface</item>
+        <item name="colorOutline">@color/yollotl_outline</item>
+        <item name="android:statusBarColor">@color/yollotl_surface</item>
+        <item name="android:navigationBarColor">@color/yollotl_surface</item>
+        <item name="android:windowBackground">@color/yollotl_surface</item>
+    </style>
 </resources>
