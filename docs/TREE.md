@@ -10,7 +10,9 @@ app/src/main/java/ws/tilda/sentryprotocol/noyollotl/data/SettingsRepository.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/ui/BackgroundFragment.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/ui/ChecklistFragment.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/ui/WhiteboardFragment.kt
+app/src/main/java/ws/tilda/sentryprotocol/noyollotl/ui/WhiteboardView.kt
 app/src/main/res/layout/activity_main_menu.xml
+app/src/main/res/layout/fragment_whiteboard.xml
 app/src/main/res/menu/menu_main.xml
 app/src/main/res/values/colors.xml
 app/src/main/res/values/dimens.xml
