@@ -36,10 +36,7 @@ object UnlockController {
 
     private fun dismiss(activity: Activity) {
         val manager = activity.getSystemService(KeyguardManager::class.java)
-        manager.requestDismissKeyguard(activity, object : KeyguardManager.KeyguardDismissCallback() {
-            override fun onDismissed() {
-                activity.finish()
-            }
-        })
+        manager.requestDismissKeyguard(activity, null)
+        activity.finish()
     }
 }
