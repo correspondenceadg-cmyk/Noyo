@@ -50,9 +50,12 @@ object ExportImport {
 
     suspend fun buildExport(snapshot: SettingsSnapshot, dir: File): String {
         val repo = ChecklistRepository(dir)
-        val checklists = repo.lists().first().joinToString(",") { checklist ->
-            val items = repo.items(checklist.id).first()
-            buildChecklistJson(checklist, items)
+        val lists = repo.lists().first()
+        val checklists = buildString {
+            lists.forEachIndexed { index, checklist ->
+                if (index > 0) append(',')
+                append(buildChecklistJson(checklist, repo.items(checklist.id).first()))
+            }
         }
         val settings = buildSettingsJson(snapshot)
         val background = "{\"uri\":${json(snapshot.backgroundUri)},\"dim\":${snapshot.backgroundDim},\"blur\":${snapshot.backgroundBlur}}"
@@ -97,6 +100,21 @@ object ExportImport {
         "{\"id\":\"${escape(item.id)}\",\"checklistId\":\"${escape(item.checklistId)}\",\"text\":\"${escape(item.text)}\",\"checked\":${item.checked},\"order\":${item.order}}"
 
     private fun json(value: String?): String = if (value == null) "null" else "\"${escape(value)}\""
+
+    private fun escape(value: String): String = buildString {
+        value.forEach { ch ->
+            when (ch) {
+                '"' -> append("\\\"")
+                '\\' -> append("\\\\")
+                '\n' -> append("\\n")
+                '\r' -> append("\\r")
+                '\t' -> append("\\t")
+                '\b' -> append("\\b")
+                '\u000C' -> append("\\f")
+                else -> if (ch < ' ') append("\\u%04x".format(ch.code)) else append(ch)
+            }
+        }
+    }
 
     // Decoding
 
