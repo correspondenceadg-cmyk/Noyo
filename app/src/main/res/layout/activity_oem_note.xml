@@ -25,7 +25,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_s"
-            android:text="Battery optimization\nAdd Ixtli to \"Don't optimize\" so OxygenOS does not kill the foreground service." />
+            android:text="Battery optimization\nAdd Ixtli to &quot;Don&apos;t optimize&quot; so OxygenOS does not kill the foreground service." />
 
         <Button
             android:id="@+id/battery"
@@ -38,13 +38,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_m"
-            android:text="Allow background activity\nIn OxygenOS app settings, enable \"Allow background activity\" for Ixtli." />
+            android:text="Allow background activity\nIn OxygenOS app settings, enable &quot;Allow background activity&quot; for Ixtli." />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_m"
-            android:text="Autostart\nIn OxygenOS app settings, enable \"Autostart\" so the service survives reboots." />
+            android:text="Autostart\nIn OxygenOS app settings, enable &quot;Autostart&quot; so the service survives reboots." />
 
     </LinearLayout>
 </ScrollView>
