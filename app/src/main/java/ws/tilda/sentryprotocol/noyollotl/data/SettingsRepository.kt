@@ -80,6 +80,10 @@ class SettingsRepository(private val context: Context) {
     suspend fun setOverlayEnabled(value: Boolean) {
         context.dataStore.edit { it[OVERLAY_ENABLED] = value }
     }
+
+    suspend fun setRequireBiometricOnExit(value: Boolean) {
+        context.dataStore.edit { it[REQUIRE_BIOMETRIC_ON_EXIT] = value }
+    }
 }
 
 // Mode.WHITEBOARD.name -> "WHITEBOARD" -> Mode.WHITEBOARD

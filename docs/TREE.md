@@ -4,12 +4,14 @@
 README.md
 app/build.gradle.kts
 app/src/main/AndroidManifest.xml
+app/src/main/java/ws/tilda/sentryprotocol/noyollotl/DisableActivity.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/MainMenuActivity.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/OemNoteActivity.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/YollotlApp.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/data/BackgroundRepository.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/data/Checklist.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/data/ChecklistRepository.kt
+app/src/main/java/ws/tilda/sentryprotocol/noyollotl/data/ExportImport.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/data/SettingsRepository.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/lockscreen/ConsentActivity.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/lockscreen/LockScreenActivity.kt
@@ -22,6 +24,7 @@ app/src/main/java/ws/tilda/sentryprotocol/noyollotl/ui/WhiteboardFragment.kt
 app/src/main/java/ws/tilda/sentryprotocol/noyollotl/ui/WhiteboardView.kt
 app/src/main/res/drawable/ic_notification.xml
 app/src/main/res/layout/activity_consent.xml
+app/src/main/res/layout/activity_disable.xml
 app/src/main/res/layout/activity_lock_screen.xml
 app/src/main/res/layout/activity_main_menu.xml
 app/src/main/res/layout/activity_oem_note.xml
@@ -36,6 +39,7 @@ app/src/main/res/values/themes.xml
 app/src/main/res/xml/backup_rules.xml
 app/src/main/res/xml/data_extraction_rules.xml
 app/src/test/java/ws/tilda/sentryprotocol/noyollotl/data/ChecklistRepositoryTest.kt
+app/src/test/java/ws/tilda/sentryprotocol/noyollotl/data/ExportImportTest.kt
 build.gradle.kts
 docs/TREE.md
 gradle.properties

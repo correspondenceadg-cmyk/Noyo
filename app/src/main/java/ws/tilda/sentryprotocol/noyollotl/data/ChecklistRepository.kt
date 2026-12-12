@@ -139,7 +139,7 @@ class ChecklistRepository(private val dir: File) {
     private fun encodeItem(item: Item): String =
         "{\"id\":\"${escape(item.id)}\",\"checklistId\":\"${escape(item.checklistId)}\",\"text\":\"${escape(item.text)}\",\"checked\":${item.checked},\"order\":${item.order}}"
 
-    private fun escape(value: String): String = buildString {
+    internal fun escape(value: String): String = buildString {
         value.forEach { ch ->
             when (ch) {
                 '"' -> append("\\\"")
@@ -157,7 +157,7 @@ class ChecklistRepository(private val dir: File) {
 
 // JsonParser
 
-private class JsonParser(private val text: String) {
+internal class JsonParser(private val text: String) {
 
     private var pos = 0
 

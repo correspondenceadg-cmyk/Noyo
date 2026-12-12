@@ -3,21 +3,24 @@ package ws.tilda.sentryprotocol.noyollotl
 import android.content.Intent
 import android.os.Bundle
 import android.widget.PopupMenu
-import androidx.appcompat.app.AlertDialog
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.commit
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import ws.tilda.sentryprotocol.noyollotl.data.ExportImport
 import ws.tilda.sentryprotocol.noyollotl.data.Mode
 import ws.tilda.sentryprotocol.noyollotl.data.SettingsRepository
+import ws.tilda.sentryprotocol.noyollotl.data.SettingsSnapshot
 import ws.tilda.sentryprotocol.noyollotl.databinding.ActivityMainMenuBinding
 import ws.tilda.sentryprotocol.noyollotl.lockscreen.ConsentActivity
-import ws.tilda.sentryprotocol.noyollotl.lockscreen.LockScreenService
 import ws.tilda.sentryprotocol.noyollotl.ui.BackgroundFragment
 import ws.tilda.sentryprotocol.noyollotl.ui.ChecklistFragment
 import ws.tilda.sentryprotocol.noyollotl.ui.WhiteboardFragment
+import java.io.File
 
 class MainMenuActivity : AppCompatActivity() {
 
@@ -28,6 +31,31 @@ class MainMenuActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainMenuBinding
 
     private var shownMode: Mode? = null
+
+    // Documents
+
+    private val exportDoc = registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) {
+            lifecycleScope.launch {
+                val ok = ExportImport.export(this@MainMenuActivity, snapshot(), checklistsDir(), uri)
+                Toast.makeText(this@MainMenuActivity, if (ok) "Exported" else "Export failed", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private val importDoc = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            lifecycleScope.launch {
+                val imported = ExportImport.import(this@MainMenuActivity, checklistsDir(), uri)
+                if (imported == null) {
+                    Toast.makeText(this@MainMenuActivity, "Import failed: unsupported or corrupt file", Toast.LENGTH_SHORT).show()
+                } else {
+                    applySnapshot(imported)
+                    Toast.makeText(this@MainMenuActivity, "Imported", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    }
 
     // Lifecycle
 
@@ -51,11 +79,19 @@ class MainMenuActivity : AppCompatActivity() {
                 true
             }
             popup.menu.add(R.string.disable_lock_surface).setOnMenuItemClickListener {
-                confirmDisable()
+                startActivity(Intent(this, DisableActivity::class.java))
                 true
             }
             popup.menu.add("OEM notes").setOnMenuItemClickListener {
                 startActivity(Intent(this, OemNoteActivity::class.java))
+                true
+            }
+            popup.menu.add("Export").setOnMenuItemClickListener {
+                exportDoc.launch("ixtli-export.json")
+                true
+            }
+            popup.menu.add("Import").setOnMenuItemClickListener {
+                importDoc.launch(arrayOf("application/json"))
                 true
             }
             popup.show()
@@ -82,19 +118,27 @@ class MainMenuActivity : AppCompatActivity() {
         binding.status.text = getString(R.string.status_format, mode.name.lowercase(), state)
     }
 
-    // Disable
+    // Snapshot
 
-    private fun confirmDisable() {
-        AlertDialog.Builder(this)
-            .setTitle(R.string.disable_confirm_title)
-            .setMessage(R.string.disable_confirm_message)
-            .setPositiveButton(R.string.ok) { _, _ ->
-                stopService(Intent(this, LockScreenService::class.java))
-                lifecycleScope.launch { settings.setOverlayEnabled(false) }
-            }
-            .setNegativeButton(R.string.cancel, null)
-            .show()
+    private suspend fun snapshot(): SettingsSnapshot = SettingsSnapshot(
+        activeMode = settings.currentMode().name,
+        overlayEnabled = settings.overlayEnabled(),
+        requireBiometricOnExit = settings.requireBiometricOnExit(),
+        backgroundUri = settings.backgroundUri(),
+        backgroundDim = settings.backgroundDim(),
+        backgroundBlur = settings.backgroundBlur(),
+    )
+
+    private suspend fun applySnapshot(value: SettingsSnapshot) {
+        settings.setActiveMode(Mode.entries.firstOrNull { it.name == value.activeMode } ?: Mode.WHITEBOARD)
+        settings.setOverlayEnabled(value.overlayEnabled)
+        settings.setRequireBiometricOnExit(value.requireBiometricOnExit)
+        settings.setBackgroundUri(value.backgroundUri)
+        settings.setBackgroundDim(value.backgroundDim)
+        settings.setBackgroundBlur(value.backgroundBlur)
     }
+
+    private fun checklistsDir(): File = File(filesDir, "checklists").apply { mkdirs() }
 
     // Tabs
 
