@@ -12,6 +12,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.launch
+import ws.tilda.sentryprotocol.noyollotl.R
 import ws.tilda.sentryprotocol.noyollotl.YollotlApp
 import ws.tilda.sentryprotocol.noyollotl.data.BackgroundRepository
 import ws.tilda.sentryprotocol.noyollotl.data.PresetPattern
@@ -20,6 +21,12 @@ import ws.tilda.sentryprotocol.noyollotl.data.presetColors
 import ws.tilda.sentryprotocol.noyollotl.databinding.FragmentBackgroundBinding
 
 class BackgroundFragment : Fragment() {
+
+    // Args
+
+    companion object {
+        const val ARG_READ_ONLY = "read_only"
+    }
 
     // Singletons
 
@@ -49,12 +56,14 @@ class BackgroundFragment : Fragment() {
         val b = FragmentBackgroundBinding.inflate(inflater, container, false)
         binding = b
 
-        b.patternChecker.text = "Checker"
-        b.patternStripes.text = "Stripes"
-        b.patternDots.text = "Dots"
-        b.pick.text = "Choose photo"
-        b.dimLabel.text = "Dim"
-        b.blurLabel.text = "Blur"
+        val readOnly = arguments?.getBoolean(ARG_READ_ONLY) ?: false
+
+        b.patternChecker.text = getString(R.string.bg_checker)
+        b.patternStripes.text = getString(R.string.bg_stripes)
+        b.patternDots.text = getString(R.string.bg_dots)
+        b.pick.text = getString(R.string.bg_choose_photo)
+        b.dimLabel.text = getString(R.string.bg_dim)
+        b.blurLabel.text = getString(R.string.bg_blur)
 
         b.preset1.setOnClickListener { enqueue { repository.applyColor(presetColors[0]) } }
         b.preset2.setOnClickListener { enqueue { repository.applyColor(presetColors[1]) } }
@@ -79,6 +88,10 @@ class BackgroundFragment : Fragment() {
             b.dim.progress = (settings.backgroundDim() * 100).toInt()
             b.blur.progress = (settings.backgroundBlur() * 100).toInt()
             repository.refresh()
+        }
+
+        if (readOnly) {
+            b.controls.visibility = View.GONE
         }
 
         return b.root

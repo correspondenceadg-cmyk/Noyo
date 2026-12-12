@@ -29,6 +29,7 @@ class ExportImportTest {
             backgroundUri = "content://foo/bar",
             backgroundDim = 0.5f,
             backgroundBlur = 0.25f,
+            lastChecklistId = list.id,
         )
 
         val text = ExportImport.buildExport(snapshot, src)

@@ -20,6 +20,7 @@ private val BACKGROUND_DIM = floatPreferencesKey("background_dim")
 private val BACKGROUND_BLUR = floatPreferencesKey("background_blur")
 private val OVERLAY_ENABLED = booleanPreferencesKey("overlay_enabled")
 private val REQUIRE_BIOMETRIC_ON_EXIT = booleanPreferencesKey("require_biometric_on_exit")
+private val LAST_CHECKLIST_ID = stringPreferencesKey("last_checklist_id")
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "yollotl_settings")
 
@@ -45,6 +46,8 @@ class SettingsRepository(private val context: Context) {
 
     val requireBiometricOnExit: Flow<Boolean> = context.dataStore.data.map { prefs -> prefs[REQUIRE_BIOMETRIC_ON_EXIT] ?: true }
 
+    val lastChecklistId: Flow<String?> = context.dataStore.data.map { prefs -> prefs[LAST_CHECKLIST_ID] }
+
     suspend fun currentMode(): Mode = modeOf(context.dataStore.data.first()[ACTIVE_MODE])
 
     suspend fun backgroundUri(): String? = context.dataStore.data.first()[BACKGROUND_URI]
@@ -56,6 +59,8 @@ class SettingsRepository(private val context: Context) {
     suspend fun overlayEnabled(): Boolean = context.dataStore.data.first()[OVERLAY_ENABLED] ?: false
 
     suspend fun requireBiometricOnExit(): Boolean = context.dataStore.data.first()[REQUIRE_BIOMETRIC_ON_EXIT] ?: true
+
+    suspend fun lastChecklistId(): String? = context.dataStore.data.first()[LAST_CHECKLIST_ID]
 
     // Writes
 
@@ -83,6 +88,10 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setRequireBiometricOnExit(value: Boolean) {
         context.dataStore.edit { it[REQUIRE_BIOMETRIC_ON_EXIT] = value }
+    }
+
+    suspend fun setLastChecklistId(value: String?) {
+        context.dataStore.edit { if (value == null) it.remove(LAST_CHECKLIST_ID) else it[LAST_CHECKLIST_ID] = value }
     }
 }
 

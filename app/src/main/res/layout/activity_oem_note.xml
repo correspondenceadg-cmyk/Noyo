@@ -12,39 +12,39 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="OxygenOS background settings"
+            android:text="@string/oem_title"
             android:textAppearance="?attr/textAppearanceHeadlineMedium" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_m"
-            android:text="Keep the lock surface alive by letting Ixtli run in the background." />
+            android:text="@string/oem_intro" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_s"
-            android:text="Battery optimization\nAdd Ixtli to &quot;Don&apos;t optimize&quot; so OxygenOS does not kill the foreground service." />
+            android:text="@string/oem_battery" />
 
         <Button
             android:id="@+id/battery"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_m"
-            android:text="Open battery optimization" />
+            android:text="@string/oem_open_battery" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_m"
-            android:text="Allow background activity\nIn OxygenOS app settings, enable &quot;Allow background activity&quot; for Ixtli." />
+            android:text="@string/oem_background" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_m"
-            android:text="Autostart\nIn OxygenOS app settings, enable &quot;Autostart&quot; so the service survives reboots." />
+            android:text="@string/oem_autostart" />
 
     </LinearLayout>
 </ScrollView>

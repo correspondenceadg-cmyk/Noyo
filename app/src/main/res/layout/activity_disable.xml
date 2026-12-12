@@ -10,7 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:text="Disable lock surface?"
+        android:text="@string/disable_confirm_title"
         android:textAppearance="?attr/textAppearanceHeadlineMedium" />
 
     <TextView
@@ -18,20 +18,20 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/space_m"
         android:gravity="center"
-        android:text="The persistent notification and lock surface will stop. You can re-enable anytime from Setup." />
+        android:text="@string/disable_confirm_message" />
 
     <Button
         android:id="@+id/disable"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/space_m"
-        android:text="Disable" />
+        android:text="@string/disable" />
 
     <Button
         android:id="@+id/cancel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/space_s"
-        android:text="Cancel" />
+        android:text="@string/cancel" />
 
 </LinearLayout>

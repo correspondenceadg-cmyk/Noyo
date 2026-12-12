@@ -16,6 +16,7 @@ data class SettingsSnapshot(
     val backgroundUri: String?,
     val backgroundDim: Float,
     val backgroundBlur: Float,
+    val lastChecklistId: String?,
 )
 
 object ExportImport {
@@ -89,7 +90,7 @@ object ExportImport {
     // Encoding
 
     private fun buildSettingsJson(s: SettingsSnapshot): String =
-        "{\"activeMode\":\"${escape(s.activeMode)}\",\"overlayEnabled\":${s.overlayEnabled},\"requireBiometricOnExit\":${s.requireBiometricOnExit},\"backgroundUri\":${json(s.backgroundUri)},\"backgroundDim\":${s.backgroundDim},\"backgroundBlur\":${s.backgroundBlur}}"
+        "{\"activeMode\":\"${escape(s.activeMode)}\",\"overlayEnabled\":${s.overlayEnabled},\"requireBiometricOnExit\":${s.requireBiometricOnExit},\"backgroundUri\":${json(s.backgroundUri)},\"backgroundDim\":${s.backgroundDim},\"backgroundBlur\":${s.backgroundBlur},\"lastChecklistId\":${json(s.lastChecklistId)}}"
 
     private fun buildChecklistJson(c: Checklist, items: List<Item>): String {
         val itemsJson = items.joinToString(",") { buildItemJson(it) }
@@ -125,7 +126,8 @@ object ExportImport {
         val backgroundUri = map["backgroundUri"] as? String
         val backgroundDim = (map["backgroundDim"] as? Double)?.toFloat() ?: return null
         val backgroundBlur = (map["backgroundBlur"] as? Double)?.toFloat() ?: return null
-        return SettingsSnapshot(activeMode, overlayEnabled, requireBiometricOnExit, backgroundUri, backgroundDim, backgroundBlur)
+        val lastChecklistId = map["lastChecklistId"] as? String
+        return SettingsSnapshot(activeMode, overlayEnabled, requireBiometricOnExit, backgroundUri, backgroundDim, backgroundBlur, lastChecklistId)
     }
 
     private fun checklistOf(raw: Any?): Pair<Checklist, List<Item>>? {

@@ -26,6 +26,8 @@ class WhiteboardView @JvmOverloads constructor(
     private var strokeWidth = 8f
     private var eraser = false
 
+    var drawingEnabled = true
+
     private val basePaint = Paint().apply {
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
@@ -78,6 +80,7 @@ class WhiteboardView @JvmOverloads constructor(
     // Touch
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
+        if (!drawingEnabled) return false
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
                 current = Stroke(Path().apply { moveTo(event.x, event.y) }, strokePaint())

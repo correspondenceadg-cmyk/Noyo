@@ -86,8 +86,12 @@ class LockScreenActivity : AppCompatActivity() {
     // Mode
 
     private fun fragmentFor(mode: Mode): Fragment = when (mode) {
-        Mode.WHITEBOARD -> WhiteboardFragment()
-        Mode.BACKGROUND -> BackgroundFragment()
+        Mode.WHITEBOARD -> WhiteboardFragment().apply {
+            arguments = Bundle().apply { putBoolean(WhiteboardFragment.ARG_READ_ONLY, true) }
+        }
+        Mode.BACKGROUND -> BackgroundFragment().apply {
+            arguments = Bundle().apply { putBoolean(BackgroundFragment.ARG_READ_ONLY, true) }
+        }
         Mode.CHECKLIST -> ChecklistFragment()
     }
 }

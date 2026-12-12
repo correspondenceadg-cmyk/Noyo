@@ -32,7 +32,51 @@
     <string name="decline">Decline</string>
 
     <string name="disable_confirm_title">Disable lock surface?</string>
-    <string name="disable_confirm_message">The persistent notification and lock surface will stop.</string>
+    <string name="disable_confirm_message">The persistent notification and lock surface will stop. You can re-enable anytime from Setup.</string>
+    <string name="disable">Disable</string>
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
+
+    <string name="overflow_more">⋮</string>
+    <string name="oem_notes">OEM notes</string>
+    <string name="export">Export</string>
+    <string name="import">Import</string>
+    <string name="exported">Exported</string>
+    <string name="export_failed">Export failed</string>
+    <string name="imported">Imported</string>
+    <string name="import_failed">Import failed: unsupported or corrupt file</string>
+
+    <string name="wb_eraser">Eraser</string>
+    <string name="wb_eraser_on">Eraser on</string>
+    <string name="wb_undo">Undo</string>
+    <string name="wb_redo">Redo</string>
+    <string name="wb_clear">Clear</string>
+    <string name="wb_width">Width</string>
+
+    <string name="bg_checker">Checker</string>
+    <string name="bg_stripes">Stripes</string>
+    <string name="bg_dots">Dots</string>
+    <string name="bg_choose_photo">Choose photo</string>
+    <string name="bg_dim">Dim</string>
+    <string name="bg_blur">Blur</string>
+
+    <string name="cl_new">New</string>
+    <string name="cl_rename">Rename</string>
+    <string name="cl_delete">Delete</string>
+    <string name="cl_add">Add</string>
+    <string name="cl_item_hint">Item</string>
+    <string name="cl_no_lists">No lists</string>
+    <string name="cl_new_list">New list</string>
+    <string name="cl_rename_list">Rename list</string>
+    <string name="cl_progress">%1$d / %2$d</string>
+    <string name="cl_move_up">▲</string>
+    <string name="cl_move_down">▼</string>
+    <string name="cl_delete_item">Del</string>
+
+    <string name="oem_title">OxygenOS background settings</string>
+    <string name="oem_intro">Keep the lock surface alive by letting Ixtli run in the background.</string>
+    <string name="oem_battery">Battery optimization\nAdd Ixtli to \"Don\'t optimize\" so OxygenOS does not kill the foreground service.</string>
+    <string name="oem_open_battery">Open battery optimization</string>
+    <string name="oem_background">Allow background activity\nIn OxygenOS app settings, enable \"Allow background activity\" for Ixtli.</string>
+    <string name="oem_autostart">Autostart\nIn OxygenOS app settings, enable \"Autostart\" so the service survives reboots.</string>
 </resources>

@@ -38,7 +38,7 @@ class MainMenuActivity : AppCompatActivity() {
         if (uri != null) {
             lifecycleScope.launch {
                 val ok = ExportImport.export(this@MainMenuActivity, snapshot(), checklistsDir(), uri)
-                Toast.makeText(this@MainMenuActivity, if (ok) "Exported" else "Export failed", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@MainMenuActivity, if (ok) R.string.exported else R.string.export_failed, Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -48,10 +48,10 @@ class MainMenuActivity : AppCompatActivity() {
             lifecycleScope.launch {
                 val imported = ExportImport.import(this@MainMenuActivity, checklistsDir(), uri)
                 if (imported == null) {
-                    Toast.makeText(this@MainMenuActivity, "Import failed: unsupported or corrupt file", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@MainMenuActivity, R.string.import_failed, Toast.LENGTH_SHORT).show()
                 } else {
                     applySnapshot(imported)
-                    Toast.makeText(this@MainMenuActivity, "Imported", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@MainMenuActivity, R.string.imported, Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -64,7 +64,7 @@ class MainMenuActivity : AppCompatActivity() {
         binding = ActivityMainMenuBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.overflow.text = "⋮"
+        binding.overflow.text = getString(R.string.overflow_more)
 
         binding.tabs.setOnItemSelectedListener { item ->
             val mode = modeOf(item.itemId) ?: return@setOnItemSelectedListener false
@@ -82,15 +82,15 @@ class MainMenuActivity : AppCompatActivity() {
                 startActivity(Intent(this, DisableActivity::class.java))
                 true
             }
-            popup.menu.add("OEM notes").setOnMenuItemClickListener {
+            popup.menu.add(R.string.oem_notes).setOnMenuItemClickListener {
                 startActivity(Intent(this, OemNoteActivity::class.java))
                 true
             }
-            popup.menu.add("Export").setOnMenuItemClickListener {
+            popup.menu.add(R.string.export).setOnMenuItemClickListener {
                 exportDoc.launch("ixtli-export.json")
                 true
             }
-            popup.menu.add("Import").setOnMenuItemClickListener {
+            popup.menu.add(R.string.import).setOnMenuItemClickListener {
                 importDoc.launch(arrayOf("application/json"))
                 true
             }
@@ -127,6 +127,7 @@ class MainMenuActivity : AppCompatActivity() {
         backgroundUri = settings.backgroundUri(),
         backgroundDim = settings.backgroundDim(),
         backgroundBlur = settings.backgroundBlur(),
+        lastChecklistId = settings.lastChecklistId(),
     )
 
     private suspend fun applySnapshot(value: SettingsSnapshot) {
@@ -136,6 +137,7 @@ class MainMenuActivity : AppCompatActivity() {
         settings.setBackgroundUri(value.backgroundUri)
         settings.setBackgroundDim(value.backgroundDim)
         settings.setBackgroundBlur(value.backgroundBlur)
+        settings.setLastChecklistId(value.lastChecklistId)
     }
 
     private fun checklistsDir(): File = File(filesDir, "checklists").apply { mkdirs() }
