@@ -39,8 +39,8 @@
 
     <string name="overflow_more">⋮</string>
     <string name="oem_notes">OEM notes</string>
-    <string name="export">Export</string>
-    <string name="import">Import</string>
+    <string name="menu_export">Export</string>
+    <string name="menu_import">Import</string>
     <string name="exported">Exported</string>
     <string name="export_failed">Export failed</string>
     <string name="imported">Imported</string>

@@ -86,11 +86,11 @@ class MainMenuActivity : AppCompatActivity() {
                 startActivity(Intent(this, OemNoteActivity::class.java))
                 true
             }
-            popup.menu.add(R.string.export).setOnMenuItemClickListener {
+            popup.menu.add(R.string.menu_export).setOnMenuItemClickListener {
                 exportDoc.launch("ixtli-export.json")
                 true
             }
-            popup.menu.add(R.string.import).setOnMenuItemClickListener {
+            popup.menu.add(R.string.menu_import).setOnMenuItemClickListener {
                 importDoc.launch(arrayOf("application/json"))
                 true
             }
